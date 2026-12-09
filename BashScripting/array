@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+declare -a array=("First thing" "Second thing is" "Third thing");
+# declare -a is optional
+# echo "Index: 1 (hard coded)"
+# echo "${array[1]}";
+# echo
+
+
+# index=-2;
+# echo "Index: -2 (variable) to access elements backwards";
+# echo "${array[$index]}"
+# echo 
+
+### For some unknown reason "$@" will only get the first element
+# echo "Index: @ (hard coded) to access all elements";
+# echo "${array[@]}"
+# echo 
+
+# echo "Index: * (hard coded) to access all elements";
+# echo "${array[*]}"
+# echo 
+
+
+### To loop over the array properly use @
+# for element in "${array[@]}"; do
+#     echo $element;
+# done;
+
+### Not using the quotes is wrong, it will consider every item ending with new line as a new element
+# for element in ${array[*]}; do
+#     echo $element;
+# done;
+
+### Not using the quotes is wrong, it will stringify all array elements
+# for element in "${array[*]}"; do
+#     echo $element;
+# done;
+
+### To copy one array into the other
+
+### copyArray="${array[@]}"; Again, this is wrong, it will stringify the elements
+copyArray=("${array[@]}" special);
+copyArray+=("plus equal");
+
+# for element in "${copyArray[@]}"; do
+#     echo $element;
+# done;
+
+### Custom indexing
+declare -a customIndexingArray=([10]="First thing" [8]="Second thing is" [99]="Third thing" [30]="special" [88]="zaher" [49]="plus equal")
+
+### Array Length
+echo "${#customIndexingArray[@]}";
+
+### Cool option and usage for declare
+declare -p customIndexingArray;
