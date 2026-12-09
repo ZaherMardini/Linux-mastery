@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+### Everything inside a ((  )) is considered an arithmetic expression
+### Bash supports ternary operators only insiede the arithmetics
+### When you use them in conditions it consideres 0 as a failure, so take that into consideration
+### If a variable is failed while parsing it will results in 0
+### for example if you are trying to do arithmetic operations on strings it will result in 0
+### which causes alot of bugs
+
+
+### Variables can be defined inside them, notice we don't necessarily need the dollar sign
+
+
+# b=11;
+# d=2;
+# ((c = b % d ))
+
+# if(( c == 0 ));then
+#     echo "$b is an even number";
+# else 
+#     echo "$b is an odd number";
+# fi;
+
+### When using a variable number with a leading zeros, bash will treat this number as an OCTAL number 
+### so if the arithmetic operations evaluates to 08, this is not a valid octal number so it will throw an error
+### the fix is forcing to use a base in the expression and we need the DOLLAR SIGN
+### the example below will treat the same number as different counting systems
+
+number=010
+
+echo $((2#$number))
+echo $((10#$number))
+echo $((8#$number))
