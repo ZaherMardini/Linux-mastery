@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+### IFS variable is built-in special variable in bash
+### It the first character of it's contents will be the separator of arrays
+### and that includes keys and values, the default value is whitespace
+### if you want to mess with it consider working in a subshell: ()
+### Every thing inside the subshell won't take effect unless inside it 
+### and effects won't last past its scope, it's like a playground
+
+declare -A array=([1]="first" [2]="second");
+
+( 
+    IFS=*
+
+    echo "${!array[*]}"
+)
+
+    echo "${array[*]}"
+

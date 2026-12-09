@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+### Storing a command or a function into a variable
+### Everything inside this syntax () is inside a subshell
+
+greet(){
+    # name=$1;
+    # echo "Greetings $name";
+    echo "Greetings to you";
+}
+
+greetFunction=$(greet);
+### greetFunction=${ greet; } this syntax is not supported but it runs the funciton inside the main shell instead of the subshell
+# echo $greetFunction
+echo $greetFunction

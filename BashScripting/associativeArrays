@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+declare -A array=([1]="first" [2]="second");
+
+for key in "${!array[@]}"; do
+echo "Key: $key"
+echo "Value: ${array[$key]}"
+done;
