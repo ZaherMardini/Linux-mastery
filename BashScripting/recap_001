@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+
+indexedCase(){
+    local argumentsArray=("$@");
+    echo "Count: ${#arguments[@]}";
+    IFS=,
+    echo "Arguments: ${arguments[*]}"
+}
+
+associativeCase(){
+    local argumentsArray=("$@");
+    declare -A associativeArray;
+    i=0;
+    for item in "${argumentsArray[@]}"; do
+        associativeArray[$item]=$i;
+        ((i++))
+    done;
+    echo "Found ${#argumentsArray[@]} arguments";
+    declare -p associativeArray;
+}
+### This case is a recipe for exploits, you musn't mix user input with the executed data
+exploitCase(){
+    local argumentsArray=("$@");
+    echo "Found ${#argumentsArray[@]} arguments";
+    for item; do
+        echo "Executing command $item"
+        $item 
+    done
+}
+
+cs=$1;
+echo "Case is $cs";
+echo "Script called with arguments: $*";
+echo "Number of arguments $#";
+shift
+echo "Shift command excecuted!";
+echo "Script called with arguments: $*";
+echo "Number of called arguments: $#"
+
+case $cs in 
+    index)
+    indexedCase "$@"
+    ;;
+    associative)
+    associativeCase "$@"
+    ;;
+    exploit)
+    exploitCase "$@"
+    ;;
+    *) 
+    echo "Unknown case"
+esac

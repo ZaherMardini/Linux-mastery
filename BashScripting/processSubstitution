@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+### Not quoting words variable will work but it's not recommended
+### Also the code below will consider everything in the words variable 
+### as a one giant string with one word in it since it will print 
+### "Found 1 word"
+
+#--------------------------
+# words=$(grep d /usr/share/dict/words);
+# i=0;
+# for word in "$words"; do
+#     echo $word;
+#     (( i++ ))
+# done;
+
+# echo "Found $i words";
+#--------------------------
+
+### We need to make the loop (we'll use while loop) read the variable
+### instead of reading from standard input 
+### The fix is using "here string" the idea is 
+### "Piping data into a command that exists in a variable"
+### we add the data source ($words) in this example at the end of the loop
+
+#--------------------------
+# words=$(grep d /usr/share/dict/words);
+# i=0;
+# while read -r word; do
+#     echo $word;
+#     (( i++ ))
+# done <<< $words;
+
+# echo "Found $i words";
+#--------------------------
+
+### So far we are loading the whole data in the memeory
+### this is not good for big data and weak hardware
+### so instead we need to stream data into the memory
+#--------------------------
+# words=$(grep d /usr/share/dict/words);
+# i=0;
+# while read -r word; do
+#     echo $word;
+#     (( i++ ))
+# done <<< $words;
+
+# echo "Found $i words";
+#--------------------------
+
+
+### This will print "Found 0 words", because everything to right of the pipe 
+### is running in a subshell
+#--------------------------
+# i=0;
+# grep d /usr/share/dict/words | while read -r word; do
+#     echo $word;
+#     (( i++ ))
+# done
+
+# echo "Found $i words";
+#--------------------------
+
+### The fix is making the script read data (in a streaming fashion) from a process
+### The while loop will execute immediately without waiting for the data to be loaded in memory
+### notice that we don't have the exit code for grep
+#--------------------------
+i=0;
+while read -r word; do
+    echo $word;
+    (( i++ ))
+done < <(grep d /usr/share/dict/words)
+
+echo "Found $i words";
+
+#--------------------------
+
