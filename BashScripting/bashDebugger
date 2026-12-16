@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+### On the terminal before the script name do this
+### bash -x <scriptName>
+### It will show only the lines executed in the script
+### Or you can write set -x inside the script and run it manually
+set -x
+
+name=zaher
+
+echo "$name";

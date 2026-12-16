@@ -1,0 +1,28 @@
+
+employee_id,name,department,city,salary,hire_date,employment_type,active
+1001,John Smith,Engineering,New York,85000,2021-03-15,Full-time,true
+1002,Sarah Johnson,Marketing,Chicago,72000,2020-07-22,Full-time,true
+1003,Michael Brown,Engineering,Boston,92000,2019-11-10,Full-time,true
+1004,Emily Davis,HR,New York,65000,2022-01-05,Part-time,true
+1005,David Wilson,Finance,Chicago,78000,2018-06-18,Full-time,true
+1006,Jessica Miller,Engineering,Seattle,95000,2021-09-30,Full-time,true
+1007,Daniel Taylor,Marketing,Boston,68000,2023-02-14,Part-time,true
+1008,Amanda Anderson,HR,Seattle,63000,2020-12-01,Full-time,false
+1009,James Thomas,Finance,New York,81000,2017-04-25,Full-time,true
+1010,Lisa Jackson,Engineering,Chicago,89000,2022-08-12,Full-time,true
+1011,Robert White,Sales,Boston,70000,2021-05-20,Full-time,true
+1012,Maria Harris,Sales,Seattle,75000,2019-10-08,Full-time,true
+1013,William Martin,Finance,Chicago,83000,2023-06-11,Part-time,true
+1014,Elizabeth Thompson,Engineering,New York,97000,2018-02-19,Full-time,true
+1015,Christopher Garcia,Marketing,Seattle,71000,2022-04-03,Full-time,false
+1016,Patricia Martinez,HR,Boston,66000,2021-07-17,Full-time,true
+1017,Matthew Robinson,Sales,New York,74000,2020-09-09,Full-time,true
+1018,Jennifer Clark,Finance,Seattle,86000,2019-01-28,Full-time,true
+1019,Anthony Rodriguez,Engineering,Boston,91000,2023-03-21,Part-time,true
+1020,Linda Lewis,Marketing,Chicago,69000,2018-12-15,Full-time,true
+1021,Kevin Lee,Sales,Seattle,77000,2022-11-07,Full-time,false
+1022,Barbara Walker,HR,New York,64000,2020-05-13,Full-time,true
+1023,Steven Hall,Finance,Boston,88000,2017-08-29,Full-time,true
+1024,Nancy Allen,Engineering,Chicago,94000,2021-01-16,Full-time,true
+1025,George Young,Sales,Boston,73000,2023-09-04,Part-time,true
+

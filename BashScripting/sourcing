@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+### Sourcing means "Execute everything in the ginven file as if it was in the current script"
+### it works exactly like #include for calling libraries
+### 
+
+#source lib/greetings_lib
+#. lib/greetings_lib || exit 1; #if sourcing fails then exit with error code
+
+libDir="lib";
+
+. "${libDir}/greetings_lib" || exit 1; 
+ 
+greet zaher
+
+farwell ghaith
+

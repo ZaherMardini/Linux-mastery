@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+### The following snippet won't trigger a syntax error that can be catched with 
+### bash -n <script name>, because the error is the variable name expands to 
+### an empty value, it will trigger a runtime error but the syntax is correct
+### because bahs will interpret this snippet as if the "name" variable is a command
+### and "=" "hi" are its arguments
+
+
+# echo syntax checking
+# name = hi
+# echo hi $name
+
+
+### This is a genuine syntax error that bash -n will catch it
+
+# echo syntax checking
+
+# if [ "$name" = "hi" ]
+#     echo hello
+# fi
+
+### Undefined variables can be caught with bash -u
+### Important note, never forget to initialize your variables, because
+### the script scope is the same as the os environment varivales, so you can 
+### do this :
+
+# zaher@linux-dojo:~/Desktop/linux_mastery/BashScripting$ zozo=90 ./syntaxError 
+# yo foo 90
+
+# name="yo"
+# foo="foo"
+
+# echo "${name} ${foo} ${zozo}"
+
+### The same behavior can happen if you export variable to the os and when normally run the script 
+### it will assign the exported value into the missing variable
+
+### Important note that bash -n will check the syntax of the script without running it 
+### while bash -u need to run the script to check for undefined vars
