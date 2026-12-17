@@ -1,2 +1,22 @@
 #!/usr/bin/env bash
-cat /etc/passwd | grep file | cut -d : -f 7
+### Getting the shell field of the user named zaher from /etc/passwd
+
+# grep zaher /etc/passwd | cut -d : -f 7
+
+
+### This fantastic script will set the IFS to : to make the "read" command 
+### separate the input (which is /etc/passwd) based on colons
+### IFS=: sets the Internal Field Separator to a colon for this one read command only. 
+### this prefix form doesn't change IFS for the rest of the script. 
+### By default IFS is whitespace, so read would split on spaces and tabs and mangle every line.
+### then it will set every given variable to the value from the extracted line
+### in the loop we link every user with it's shell path with associative array "shells"
+declare -A shells;
+while IFS=: read -r name pass uid gid gecos home shell; do
+	if [[ $name == '#'* ]]; then
+		continue
+	fi
+	shells[$name]=$shell;
+done < /etc/passwd;
+
+declare -p shells | tr ' ' "\n"
