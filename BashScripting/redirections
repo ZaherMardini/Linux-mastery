@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# my-func() {
+# 	echo hello
+# 	return 0
+# }
+
+
+my-func() {
+	echo "this goes to stdout" >&1
+	echo "this goes to stderr" >&2
+	return 0
+}
+
+# output=$(my-func)                   ### stderr will print first then stdout
+
+# output=$(my-func 1>/dev/null)       ### stdout won't show up
+
+# output=$(my-func 2>/dev/null)       ### stderr won't show up
+
+# output=$(my-func 2>&1)              ### stdout and stderr will print in thier define order
+
+# output=$(my-func >/dev/null 2>&1)   ### nothing will show up
+
+# output=$(my-func 2>&1 >/dev/null)   ### only stderr will show up
+
+code=$?
+echo "Output: $output, Code: $code" 
